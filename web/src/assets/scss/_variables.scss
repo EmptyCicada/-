@@ -1,0 +1,81 @@
+@function rem($px) {
+  @return $px / $base-font-size * 1rem;
+}
+$colors: (
+  "primary": #db9e3f,
+  "info": #4d9cff,
+  "blue": #4394e4,
+  "blue-1": #1f3695,
+  "danger": #791a15,
+  "white": #fff,
+  "white-1": #fcfcfc,
+  "white-2": #eceef0,
+  "light": #f9f9f9,
+  "light-1": #d4d9de,
+  "grey": #999,
+  "dark-2": #888,
+  "dark-1": #343440,
+  "dark": #212222,
+  "black": #000,
+);
+$border-color: map-get($colors, "light-1");
+$base-font-size: 13px; // 基准字体大小
+
+$font-sizes: (
+  xxs: rem(8px),
+  xs: rem(10px),
+  // 0.769rem
+  sm: rem(12px),
+  // 0.923rem
+  base: rem(13px),
+  // 1rem
+  md: rem(14px),
+  // 1.077rem
+  lg: rem(16px),
+  // 1.231rem
+  xl: rem(18px),
+  // 1.385rem
+  xxl: rem(20px),
+  // 1.538rem
+  huge: rem(24px),
+  // 1.846rem
+);
+
+$spacing-types: (
+  m: margin,
+  p: padding,
+);
+$spacing-directions: (
+  t: top,
+  b: bottom,
+  l: left,
+  r: right,
+);
+
+$spacing-base-size: rem(13px);
+$spacing-sizes: (
+  0:0,
+  1:0.25,
+  2:0.5,
+  3:1,
+  4:1.5,
+  5:3,
+);
+
+$flex-jc: (
+  start: flex-start,
+  center: center,
+  end: flex-end,
+  between: space-between,
+  around: space-around,
+  even: space-evenly,
+);
+
+$flex-ai: (
+  start: flex-start,
+  center: center,
+  end: flex-end,
+  between: space-between,
+  around: space-around,
+  even: space-evenly,
+);

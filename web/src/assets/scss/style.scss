@@ -1,0 +1,289 @@
+// ============ 重置样式 ============
+@import './_variables.scss';
+
+// px 转 rem 函数
+@function rem($px) {
+  @return $px / $base-font-size * 1rem;
+}
+
+* {
+  box-sizing: border-box;
+  outline: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-size: 13px; // 基准字体
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.2em;
+  background-color: #f1f1f1;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: #999;
+  text-decoration: none;
+}
+
+// ============ 颜色系统 ============
+
+
+@each $color-key, $color in $colors {
+  .text-#{$color-key} {
+    color: $color;
+  }
+
+  .bg-#{$color-key} {
+    background-color: $color;
+  }
+}
+
+// ============ 文本对齐 ============
+@each $var in (left, center, right) {
+  .text-#{$var} {
+    text-align: $var !important;
+  }
+}
+
+.text-ellipsis{
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ============ 字体大小系统 ============
+
+
+// 字体大小映射
+
+
+@each $key, $size in $font-sizes {
+  .fs-#{$key} {
+    font-size: $size !important;
+  }
+}
+
+// ============ 间距系统 ============
+
+
+@each $typeKey, $type in $spacing-types {
+
+  //m-1
+  @each $sizeKey, $size in $spacing-sizes {
+    .#{$typeKey}-#{$sizeKey} {
+      #{$type}: $size * $spacing-base-size;
+    }
+  }
+
+  //mx-1,my-1
+  @each $sizeKey, $size in $spacing-sizes {
+    .#{$typeKey}x-#{$sizeKey} {
+      #{$type}-left: $size * $spacing-base-size;
+      #{$type}-right: $size * $spacing-base-size;
+    }
+
+    .#{$typeKey}y-#{$sizeKey} {
+      #{$type}-top: $size * $spacing-base-size;
+      #{$type}-bottom: $size * $spacing-base-size;
+    }
+  }
+
+  //m-t-1
+  @each $dirKey, $dir in $spacing-directions {
+    @each $sizeKey, $size in $spacing-sizes {
+      .#{$typeKey}-#{$dirKey}-#{$sizeKey} {
+        #{$type}-#{$dir}: $size * $spacing-base-size;
+      }
+    }
+  }
+}
+
+.w-100 {
+  width: 100% !important;
+}
+
+.h-100 {
+  height: 100% !important;
+}
+
+.h-200 {
+  height: rem(200px) !important;
+}
+
+.h-auto{
+  height: auto !important;
+}
+
+.d-flex {
+  display: flex;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+
+.sprite {
+  background-image: url('../images/index_spr.png');
+  background-size: rem(375px);
+  display: inline-block;
+
+  &.sprite-news {
+    width: rem(45px);
+    height: rem(40px);
+  }
+
+  &.sprite-news-1 {
+    background-position: 64.546% 14.517%;
+  }
+
+  &.sprite-news-2 {
+    background-position: 93.546% 14.517%;
+  }
+
+  &.sprite-news-3 {
+    background-position: 35.546% -0.517%;
+  }
+
+  &.sprite-news-4 {
+    background-position: 6.546% 14.517%;
+  }
+
+  &.sprite-news-5 {
+    background-position: 93.546% -0.517%;
+  }
+
+  &.sprite-news-6 {
+    background-position: 35.546% 14.517%;
+  }
+
+  &.sprite-news-7 {
+    background-position: 64.546% -0.517%;
+  }
+
+  &.sprite-news-8 {
+    background-position: -4% -10.517%;
+  }
+
+  &.sprite-news-9 {
+    background: url('../images/version-icon.png') 10px 10px no-repeat;
+    background-size: rem(25px) rem(25px);
+  }
+
+  &.sprite-news-10 {
+    background: url('../images/djhj.png') 3px 10px no-repeat;
+    background-size: rem(40px) rem(25px);
+  }
+
+  &.sprite-news-11 {
+    background: url('../images/ipgc.png') 3px 5px no-repeat;
+    background-size: rem(35px) rem(35px);
+  }
+
+  &.sprite-news-12 {
+    background: url('../images/cyhdy.png') 8px 8px no-repeat;
+    background-size: rem(30px) rem(30px);
+  }
+
+  &.sprite-arrow {
+    width: rem(19px);
+    height: rem(19px);
+    background-position: 38.577% 52.3%;
+  }
+}
+
+
+
+@each $key, $value in $flex-jc {
+  .jc-#{$key} {
+    justify-content: $value;
+  }
+}
+
+
+
+@each $key, $value in $flex-ai {
+  .ai-#{$key} {
+    align-items: $value;
+  }
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.flex-grow-1 {
+  flex-grow: 1;
+}
+
+.btn {
+  border: none;
+  border-radius: rem(2px);
+  font-size: map-get($font-sizes, base);
+  padding: rem(4px);
+
+  &.btn-lg{
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    span{
+      color: map-get($colors, "primary");
+      font-weight: bold;
+      margin-right: rem(4px);
+    }
+    background-color: map-get($colors, "white-1");
+    border: 1px solid map-get($colors, "white-2");
+    padding: rem(8px) rem(13px);
+    font-size: rem(13px);
+  }
+}
+
+.nav {
+  display: flex;
+
+  .nav-item {
+    border-bottom: 1px solid transparent;
+    padding-bottom: rem(2px);
+
+    &.active {
+      color: map-get($colors, "primary");
+      border-bottom: 1px solid map-get($colors, "primary");
+    }
+  }
+
+  &.nav-inverse {
+    .nav-item {
+      color: map-get($colors, "white");
+
+      &.active {
+        color: map-get($colors, "primary");
+        border-bottom: 1px solid map-get($colors, "white");
+      }
+    }
+  }
+}
+
+@each $dir in (top, bottom, left, right) {
+  .border-#{$dir} {
+    border-#{$dir}: 1px solid $border-color;
+  }
+}
+
+// ============ 响应式（可选） ============
+// @media screen and (max-width: 768px) {
+//   html {
+//     font-size: 12px; // 移动端缩小基准
+//   }
+// }
+
+// @media screen and (max-width: 375px) {
+//   html {
+//     font-size: 11px; // 小屏手机
+//   }
+// }

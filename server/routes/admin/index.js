@@ -38,7 +38,7 @@ module.exports = app => {
     }
 
     // setOptions(queryOptions) 给查询添加额外的选项，把populate变成动态的
-    const items = await req.model.find().setOptions(queryOptions).limit(10)
+    const items = await req.model.find().setOptions(queryOptions).limit(100)
     res.send(items)
   })
 
@@ -81,7 +81,7 @@ module.exports = app => {
     const isValid = require('bcrypt').compareSync(password, user.password)
     assert(isValid, 402, '密码错误')
     //4、 生成token返回给客户端
-    const token = require('jsonwebtoken').sign({ id: user._id }, app.get('secret'), { expiresIn: '1h' })
+    const token = require('jsonwebtoken').sign({ id: user._id }, app.get('secret'), { expiresIn: '24h' })
     res.send({ token })
   })
 

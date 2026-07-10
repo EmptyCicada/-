@@ -30,8 +30,8 @@ module.exports = options => {
       next()  // ← 不要加 await
 
     } catch (err) {
-      assert(err, 401, 'Token 无效或已过期')
-      // return res.status(401).send({ message: 'Token 无效或已过期' })
+      // Express 5 中 async 中间件必须通过 next(err) 传递错误
+      next(err.status ? err : Object.assign(err, { status: 401 }))
     }
   }
 }

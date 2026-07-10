@@ -1,9 +1,9 @@
 {
   "compilerOptions": {
-    "target": "es5",
+    "target": "es6",
     "module": "esnext",
     "baseUrl": "./",
-    "moduleResolution": "node",
+    "ignoreDeprecations": "6.0",
     "paths": {
       "@/*": [
         "src/*"

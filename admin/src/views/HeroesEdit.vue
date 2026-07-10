@@ -12,8 +12,15 @@
           </el-form-item>
           <el-form-item label="头像">
             <el-upload class="avatar-uploader" :action="uploadUrl" :headers="getAuthUser()" :show-file-list="false"
-              :on-success="handleAvatarSuccess">
+              :on-success="(res) => $set(model, 'avatar', res.url)">
               <img v-if="model.avatar" :src="model.avatar" class="avatar">
+              <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+            </el-upload>
+          </el-form-item>
+          <el-form-item label="背景图">
+            <el-upload class="avatar-uploader" :action="uploadUrl" :headers="getAuthUser()" :show-file-list="false"
+              :on-success="(res) => $set(model, 'banner', res.url)">
+              <img v-if="model.banner" :src="model.banner" class="avatar">
               <i v-else class="el-icon-plus avatar-uploader-icon"></i>
             </el-upload>
           </el-form-item>
@@ -59,12 +66,19 @@
             <el-input type="textarea" v-model="model.teamTips" placeholder="团战思路"></el-input>
           </el-form-item>
         </el-tab-pane>
+
         <el-tab-pane name="skills" label="技能">
           <el-button type="primary" @click="model.skills.push({})"><i class="el-icon-plus"></i> 添加技能</el-button>
           <el-row type="flex" :gutter="20" style="margin-top: 1rem;flex-wrap: wrap;">
             <el-col v-for="(skill, index) in model.skills" :key="index" :span="12" :md="12">
               <el-form-item :label="`技能 ${index + 1}`">
                 <el-input v-model="skill.name" placeholder="技能名称"></el-input>
+              </el-form-item>
+              <el-form-item label="冷却值">
+                <el-input v-model="skill.delay" placeholder="冷却值"></el-input>
+              </el-form-item>
+              <el-form-item label="消耗">
+                <el-input v-model="skill.cost" placeholder="消耗"></el-input>
               </el-form-item>
               <el-form-item label="图标">
                 <el-upload class="avatar-uploader" :action="uploadUrl" :headers="getAuthUser()" :show-file-list="false"
@@ -81,6 +95,25 @@
               </el-form-item>
               <el-form-item>
                 <el-button type="danger" @click="model.skills.splice(index, 1)">删除技能</el-button>
+              </el-form-item>
+            </el-col>
+          </el-row>
+        </el-tab-pane>
+
+        <el-tab-pane name="partners" label="最佳搭档">
+          <el-button type="primary" @click="model.partners.push({})"><i class="el-icon-plus"></i> 添加搭档</el-button>
+          <el-row type="flex" :gutter="20" style="margin-top: 1rem;flex-wrap: wrap;">
+            <el-col v-for="(partner, index) in model.partners" :key="index" :span="12" :md="12">
+              <el-form-item :label="`搭档 ${index + 1}`">
+                <el-select filterable v-model="partner.hero" placeholder="搭档名称">
+                  <el-option v-for="(hero, index) in heroes" :key="index" :label="hero.name" :value="hero._id"></el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item label="描述">
+                <el-input v-model="partner.description" placeholder="搭档描述" type="textarea"></el-input>
+              </el-form-item>
+              <el-form-item>
+                <el-button type="danger" @click="model.partners.splice(index, 1)">删除搭档</el-button>
               </el-form-item>
             </el-col>
           </el-row>
@@ -118,10 +151,12 @@ export default {
           survive: 0
         },
         skills: [],
+        partners: []
       },
       categories: [],
       items: [],
-      activeTab: 'skills'
+      heroes: [],
+      activeTab: 'basic'
     }
   },
   created() {
@@ -130,11 +165,16 @@ export default {
     }
     this.getCategories()
     this.getItems()
+    this.getHeroes()
   },
   methods: {
     async getCategories() {
       const res = await this.$http.get('/rest/categories')
       this.categories = res.data
+    },
+    async getHeroes() {
+      const res = await this.$http.get('/rest/heroes')
+      this.heroes = res.data
     },
     async getHeroDetail() {
       const res = await this.$http.get(`/rest/heroes/${this.id}`)
@@ -160,11 +200,6 @@ export default {
       this.$router.push('/heroes/list')
       this.$message.success('英雄新增成功')
     },
-
-    handleAvatarSuccess(res) {
-      this.model.avatar = res.url
-    },
   }
 }
 </script>
-

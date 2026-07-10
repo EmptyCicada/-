@@ -1,0 +1,33 @@
+@font-face {
+  font-family: "iconfont"; /* Project id  */
+  src: url('iconfont.ttf?t=1783587044578') format('truetype');
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-fanhui1:before {
+  content: "\f0115";
+}
+
+.icon-menu:before {
+  content: "\e647";
+}
+
+.icon-video:before {
+  content: "\e62f";
+}
+
+.icon-gengduo:before {
+  content: "\e719";
+}
+
+.icon-TFT16_Heroic:before {
+  content: "\e6c0";
+}
+

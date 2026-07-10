@@ -8,7 +8,7 @@
         </el-select>
       </el-form-item>
       <el-form-item label="标题">
-        <el-input style="width: 300px;" v-model="model.title" placeholder="标题"></el-input>
+        <el-input v-model="model.title" placeholder="标题"></el-input>
       </el-form-item>
       <el-form-item label="内容">
         <vue-editor v-model="model.body" useCustomImageHandler @image-added="handleImageAdded"></vue-editor>

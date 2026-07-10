@@ -1,0 +1,44 @@
+{
+  "id": "",
+  "name": "",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "77847",
+      "name": "返回1",
+      "font_class": "fanhui1",
+      "unicode": "f0115",
+      "unicode_decimal": 983317
+    },
+    {
+      "icon_id": "1196941",
+      "name": "menu",
+      "font_class": "menu",
+      "unicode": "e647",
+      "unicode_decimal": 58951
+    },
+    {
+      "icon_id": "3042420",
+      "name": "视频课",
+      "font_class": "video",
+      "unicode": "e62f",
+      "unicode_decimal": 58927
+    },
+    {
+      "icon_id": "3538385",
+      "name": "更多",
+      "font_class": "gengduo",
+      "unicode": "e719",
+      "unicode_decimal": 59161
+    },
+    {
+      "icon_id": "46085260",
+      "name": "TFT16_Heroic",
+      "font_class": "TFT16_Heroic",
+      "unicode": "e6c0",
+      "unicode_decimal": 59072
+    }
+  ]
+}
